@@ -8,23 +8,42 @@
    ===================================================================== */
 
 /* ---------- A. NAVBAR: pindah halaman ----------
-   Klik tombol -> tampilkan <section> sesuai data-target. */
-const tombolMenu = document.querySelectorAll('.menu button');
-const semuaHalaman = document.querySelectorAll('.halaman');
+   Klik tautan navbar -> tampilkan <section> sesuai hash tujuan. */
+const petaHalaman = {
+  '#beranda': 'halaman-beranda',
+  '#kelola-konten': 'halaman-kelola',
+  '#rekap-dan-data': 'halaman-rekap',
+};
 
 function bukaHalaman(idHalaman) {
-  semuaHalaman.forEach(h => h.classList.toggle('aktif', h.id === idHalaman));
-  tombolMenu.forEach(t => t.classList.toggle('aktif', t.dataset.target === idHalaman));
+  document.querySelectorAll('.halaman').forEach(h => {
+    h.classList.toggle('aktif', h.id === idHalaman);
+  });
+
+  document.querySelectorAll('.navbar__link').forEach(link => {
+    const aktif = petaHalaman[link.getAttribute('href')] === idHalaman;
+    link.classList.toggle('is-active', aktif);
+    if (aktif) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
 }
-tombolMenu.forEach(t => t.addEventListener('click', () => bukaHalaman(t.dataset.target)));
+
+document.addEventListener('click', e => {
+  const tautan = e.target.closest('a[href^="#"]');
+  if (!tautan) return;
+
+  const idTujuan = petaHalaman[tautan.getAttribute('href')];
+  if (!idTujuan) return;
+
+  e.preventDefault();
+  bukaHalaman(idTujuan);
+});
 
 /* ---------- B. KANBAN: Maju / Mundur ---------- */
 
 /* Urutan tahap = urutan kolom. Tambah nama tahap baru di sini. */
 const urutanTahap = ['ide', 'video', 'editing', 'tayang'];
-
 const kolomPer = {};
-document.querySelectorAll('.kolom').forEach(k => { kolomPer[k.dataset.tahap] = k; });
 
 /* Hitung teks & warna sisa hari dari data-deadline pada kartu. */
 function hitungSisa(kartu, tahap) {
@@ -78,30 +97,37 @@ function segarkan() {
   simpan();
 }
 
-/* Satu listener untuk semua tombol Maju/Mundur (event delegation). */
-document.getElementById('papan').addEventListener('click', e => {
-  const tombol = e.target.closest('.btn-geser');
-  if (!tombol) return;
-
-  const kartu = tombol.closest('.kartu');
-  const tahapSekarang = kartu.closest('.kolom').dataset.tahap;
-  const tahapBaru = urutanTahap[urutanTahap.indexOf(tahapSekarang) + Number(tombol.dataset.arah)];
-
-  kolomPer[tahapBaru].querySelector('.kolom-isi').appendChild(kartu);
-  segarkan();
-});
-
 /* ---------- C. PENYIMPANAN (opsional) ----------
    Dipanggil setiap kali kartu dipindah. Ganti isinya dengan
-   localStorage atau panggilan API. Contoh:
-
-   const data = [...document.querySelectorAll('.kartu')].map(k => ({
-     judul: k.querySelector('.judul').textContent,
-     tahap: k.closest('.kolom').dataset.tahap,
-     deadline: k.dataset.deadline
-   }));
-   fetch('/api/konten', { method: 'POST', body: JSON.stringify(data) });
-*/
+   localStorage atau panggilan API. */
 function simpan() {}
 
-segarkan(); // jalankan saat halaman dibuka
+/* Inisialisasi papan setelah Papan_Produksi.html dimuat ke index.html */
+function initPapan() {
+  const papan = document.getElementById('papan');
+  if (!papan) return;
+
+  document.querySelectorAll('.kolom').forEach(k => {
+    kolomPer[k.dataset.tahap] = k;
+  });
+
+  if (!papan.dataset.siap) {
+    papan.dataset.siap = 'true';
+    papan.addEventListener('click', e => {
+      const tombol = e.target.closest('.btn-geser');
+      if (!tombol) return;
+
+      const kartu = tombol.closest('.kartu');
+      const tahapSekarang = kartu.closest('.kolom').dataset.tahap;
+      const tahapBaru = urutanTahap[urutanTahap.indexOf(tahapSekarang) + Number(tombol.dataset.arah)];
+
+      kolomPer[tahapBaru].querySelector('.kolom-isi').appendChild(kartu);
+      segarkan();
+    });
+  }
+
+  segarkan();
+}
+
+window.initPapan = initPapan;
+initPapan();

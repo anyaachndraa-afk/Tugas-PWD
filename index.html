@@ -19,16 +19,35 @@
     <link rel="stylesheet" href="header.css" />
     <link rel="stylesheet" href="4bagian.css" />
     <link rel="stylesheet" href="alur_produksi.css" />
+    <link rel="stylesheet" href="papan_produksi.css" />
     <link rel="stylesheet" href="footer.css" />
   </head>
   <body>
-    <!-- Wadah untuk masing-masing komponen -->
+    <!-- Navbar utama -->
     <div id="navbar"></div>
-    <div id="header"></div>
-    <div id="empat-bagian"></div>
-    <div id="alur-produksi"></div>
+
+    <main>
+      <!-- Halaman Beranda: memanggil semua komponen beranda -->
+      <section id="halaman-beranda" class="halaman aktif">
+        <div id="header"></div>
+        <div id="empat-bagian"></div>
+        <div id="alur-produksi"></div>
+      </section>
+
+      <!-- Halaman Kelola Konten: memanggil Papan_Produksi.html -->
+      <div id="papan-produksi"></div>
+
+      <!-- Halaman Rekap dan Data -->
+      <section id="halaman-rekap" class="halaman">
+        <h1>Rekap dan Data</h1>
+        <p class="sub">Isi halaman ini sesuai kebutuhan.</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
     <div id="footer"></div>
 
+    <script src="papan_produksi.js"></script>
     <script>
       async function loadPart(id, file) {
         const res = await fetch(file);
@@ -37,11 +56,21 @@
         document.getElementById(id).innerHTML = doc.body.innerHTML;
       }
 
-      loadPart("navbar", "navbar.html");
-      loadPart("header", "header.html");
-      loadPart("empat-bagian", "4bagian.html");
-      loadPart("alur-produksi", "alur_produksi.html");
-      loadPart("footer", "footer.html");
+      async function initApp() {
+        await Promise.all([
+          loadPart("navbar", "navbar.html"),
+          loadPart("header", "header.html"),
+          loadPart("empat-bagian", "4bagian.html"),
+          loadPart("alur-produksi", "alur_produksi.html"),
+          loadPart("papan-produksi", "Papan_Produksi.html"),
+          loadPart("footer", "footer.html"),
+        ]);
+
+        // Jalankan inisialisasi papan setelah Papan_Produksi.html masuk ke DOM
+        if (window.initPapan) window.initPapan();
+      }
+
+      initApp();
     </script>
   </body>
 </html>

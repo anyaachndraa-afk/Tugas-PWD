@@ -11,11 +11,12 @@
    Ubah warna tema cukup di bagian 1 (:root).
    ===================================================================== */
 
-/* ---------- 1. VARIABEL WARNA & UKURAN ---------- */
-:root {
-  --navy: #1b1f4b; /* warna utama navbar & teks */
-  --latar: #f2f1fb; /* latar halaman */
-  --kolom: #ebe9fb; /* latar kolom kanban */
+/* ---------- 1. VARIABEL WARNA & UKURAN (khusus Papan Produksi) ---------- */
+#halaman-kelola,
+#halaman-rekap {
+  --navy: #1b1f4b;
+  --latar: #f2f1fb;
+  --kolom: #ebe9fb;
   --putih: #ffffff;
   --garis: #d9d6ee;
   --teks-lembut: #6b6c8a;
@@ -26,96 +27,41 @@
   --tayang: #22a45d;
 
   --radius: 14px;
-  --font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
 }
 
-/* ---------- 2. DASAR ---------- */
-* {
-  box-sizing: border-box;
-  margin: 0;
-}
-body {
-  font-family: var(--font);
-  background: var(--latar);
-  color: var(--navy);
-  padding: 20px;
-}
-button {
+#halaman-kelola button,
+#halaman-rekap button {
   font-family: inherit;
   cursor: pointer;
 }
-:focus-visible {
+
+#halaman-kelola :focus-visible,
+#halaman-rekap :focus-visible {
   outline: 3px solid #4a7de0;
   outline-offset: 2px;
 }
 
-/* ---------- 3. NAVBAR ---------- */
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  background: var(--putih);
-  border: 1px solid var(--garis);
-  border-radius: 999px;
-  padding: 8px 12px;
-  max-width: 1200px;
-  margin: 0 auto 24px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 700;
-}
-.brand-ikon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--navy);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-}
-.menu {
-  display: flex;
-  gap: 4px;
-}
-.menu button {
-  border: 0;
-  background: transparent;
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 14px;
-  color: var(--teks-lembut);
-}
-.menu button:hover {
-  color: var(--navy);
-}
-.menu button.aktif {
-  background: var(--navy);
-  color: #fff;
-  font-weight: 700;
-}
-
-/* ---------- 4. HALAMAN (hanya satu tampil) ---------- */
+/* ---------- 2. HALAMAN (hanya satu tampil) ---------- */
 .halaman {
   display: none;
-  max-width: 1200px;
+  max-width: var(--container-max, 1200px);
   margin: 0 auto;
 }
 .halaman.aktif {
   display: block;
 }
+#halaman-kelola,
+#halaman-rekap {
+  margin-top: var(--section-gap, 24px);
+}
 .halaman h1 {
   font-size: 22px;
-  margin-bottom: 4px;
+  margin: 0 0 4px;
 }
 .halaman .sub {
   color: var(--teks-lembut);
   font-size: 14px;
-  margin-bottom: 18px;
+  margin: 0 0 18px;
 }
 
 /* ---------- 5. PAPAN KANBAN (Kelola Konten) ---------- */
@@ -151,7 +97,7 @@ button {
   justify-content: space-between;
   font-weight: 700;
   font-size: 15px;
-  margin-bottom: 12px;
+  margin: 0 0 12px;
 }
 .kolom-isi {
   display: grid;
@@ -160,6 +106,7 @@ button {
 .kosong {
   font-size: 13px;
   color: var(--teks-lembut);
+  margin: 0;
   padding: 8px 2px;
 }
 
@@ -243,11 +190,6 @@ button {
 
 /* ---------- 7. RESPONSIF ---------- */
 @media (max-width: 720px) {
-  .navbar {
-    border-radius: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
   .papan {
     grid-template-columns: repeat(4, 240px);
   }

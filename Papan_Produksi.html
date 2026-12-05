@@ -3,160 +3,100 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Content Planner</title>
-
-    <!--
-=====================================================================
-DOKUMENTASI
-=====================================================================
-Struktur folder:
-  content-planner/
-  ├── index.html      -> struktur halaman (file ini)
-  ├── css/style.css   -> semua tampilan
-  └── js/script.js    -> navbar + logika Maju/Mundur
-
-Cara kerja navbar:
-  Tiap tombol menu punya atribut data-target="id-halaman".
-  Saat diklik, <section> dengan id tersebut diberi class "aktif".
-  Contoh: "Kelola Konten" -> data-target="halaman-kelola".
-
-Cara menambah kartu konten:
-  Salin satu <article class="kartu"> ke dalam kolom tujuan, lalu ubah:
-    - data-deadline = tenggat, format YYYY-MM-DD
-    - .judul        = judul konten
-    - .platform     = class "tiktok" atau "reels"
-  Teks sisa hari dihitung otomatis oleh js/script.js.
-
-Cara menambah kolom tahapan:
-  1. Salin satu <section class="kolom"> dan beri data-tahap unik.
-  2. Tambahkan nama tahap ke array urutanTahap di js/script.js.
-  3. Tambahkan warna di css/style.css (.kolom[data-tahap="..."]).
-=====================================================================
--->
-
-    <link rel="stylesheet" href="css/style.css" />
+    <title>Papan Produksi - Content Planner</title>
+    <link rel="stylesheet" href="global.css" />
+    <link rel="stylesheet" href="papan_produksi.css" />
   </head>
 
   <body>
-    <!-- ================= NAVBAR ================= -->
-    <nav class="navbar" aria-label="Menu utama">
-      <div class="brand">
-        <span class="brand-ikon" aria-hidden="true">▶</span>
-        Content planner
+    <!-- ================= HALAMAN: KELOLA KONTEN (PAPAN PRODUKSI) =================
+         Dipanggil ke dalam index.html saat navbar "Kelola Konten" ditekan. -->
+    <section id="halaman-kelola" class="halaman">
+      <h1>Kelola Konten</h1>
+      <p class="sub">
+        Geser konten antar tahap dengan tombol Maju dan Mundur.
+      </p>
+
+      <div class="papan" id="papan">
+        <!-- Kolom 1: Ide -->
+        <section class="kolom" data-tahap="ide">
+          <h2 class="kolom-judul">Ide <span class="jumlah">0</span></h2>
+          <div class="kolom-isi">
+            <article class="kartu" data-deadline="2026-12-17">
+              <div class="judul">Review skincare 7 hari</div>
+              <div class="baris">
+                <span class="platform tiktok">TikTok</span
+                ><span class="sisa"></span>
+              </div>
+            </article>
+            <article class="kartu" data-deadline="2026-12-25">
+              <div class="judul">Tips outfit kuliah</div>
+              <div class="baris">
+                <span class="platform reels">Reels</span
+                ><span class="sisa"></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Kolom 2: Take Video -->
+        <section class="kolom" data-tahap="video">
+          <h2 class="kolom-judul">
+            Take Video <span class="jumlah">0</span>
+          </h2>
+          <div class="kolom-isi">
+            <article class="kartu" data-deadline="2026-12-08">
+              <div class="judul">Unboxing headset</div>
+              <div class="baris">
+                <span class="platform tiktok">TikTok</span
+                ><span class="sisa"></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Kolom 3: Editing -->
+        <section class="kolom" data-tahap="editing">
+          <h2 class="kolom-judul">Editing <span class="jumlah">0</span></h2>
+          <div class="kolom-isi">
+            <article class="kartu" data-deadline="2026-12-06">
+              <div class="judul">Vlog day in my life</div>
+              <div class="baris">
+                <span class="platform reels">Reels</span
+                ><span class="sisa"></span>
+              </div>
+            </article>
+            <article class="kartu" data-deadline="2026-12-04">
+              <div class="judul">Resep sarapan cepat</div>
+              <div class="baris">
+                <span class="platform tiktok">TikTok</span
+                ><span class="sisa"></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Kolom 4: Tayang -->
+        <section class="kolom" data-tahap="tayang">
+          <h2 class="kolom-judul">Tayang <span class="jumlah">0</span></h2>
+          <div class="kolom-isi">
+            <article class="kartu" data-deadline="2026-12-01">
+              <div class="judul">Haul belanja bulanan</div>
+              <div class="baris">
+                <span class="platform tiktok">TikTok</span
+                ><span class="sisa"></span>
+              </div>
+            </article>
+            <article class="kartu" data-deadline="2026-11-28">
+              <div class="judul">Tutorial makeup natural</div>
+              <div class="baris">
+                <span class="platform reels">Reels</span
+                ><span class="sisa"></span>
+              </div>
+            </article>
+          </div>
+        </section>
       </div>
-      <div class="menu">
-        <button data-target="halaman-beranda" class="aktif">Beranda</button>
-        <button data-target="halaman-kelola">Kelola Konten</button>
-        <button data-target="halaman-rekap">Rekap dan Data</button>
-      </div>
-    </nav>
-
-    <main>
-      <!-- ================= HALAMAN: BERANDA ================= -->
-      <section id="halaman-beranda" class="halaman aktif">
-        <h1>Beranda</h1>
-        <p class="sub">
-          Ringkasan konten Anda. Isi halaman ini sesuai kebutuhan.
-        </p>
-      </section>
-
-      <!-- ================= HALAMAN: KELOLA KONTEN =================
-       Dipanggil saat navbar "Kelola Konten" ditekan. -->
-      <section id="halaman-kelola" class="halaman">
-        <h1>Kelola Konten</h1>
-        <p class="sub">
-          Geser konten antar tahap dengan tombol Maju dan Mundur.
-        </p>
-
-        <div class="papan" id="papan">
-          <!-- Kolom 1: Ide -->
-          <section class="kolom" data-tahap="ide">
-            <h2 class="kolom-judul">Ide <span class="jumlah">0</span></h2>
-            <div class="kolom-isi">
-              <article class="kartu" data-deadline="2026-12-17">
-                <div class="judul">Review skincare 7 hari</div>
-                <div class="baris">
-                  <span class="platform tiktok">TikTok</span
-                  ><span class="sisa"></span>
-                </div>
-              </article>
-              <article class="kartu" data-deadline="2026-12-25">
-                <div class="judul">Tips outfit kuliah</div>
-                <div class="baris">
-                  <span class="platform reels">Reels</span
-                  ><span class="sisa"></span>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <!-- Kolom 2: Take Video -->
-          <section class="kolom" data-tahap="video">
-            <h2 class="kolom-judul">
-              Take Video <span class="jumlah">0</span>
-            </h2>
-            <div class="kolom-isi">
-              <article class="kartu" data-deadline="2026-12-08">
-                <div class="judul">Unboxing headset</div>
-                <div class="baris">
-                  <span class="platform tiktok">TikTok</span
-                  ><span class="sisa"></span>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <!-- Kolom 3: Editing -->
-          <section class="kolom" data-tahap="editing">
-            <h2 class="kolom-judul">Editing <span class="jumlah">0</span></h2>
-            <div class="kolom-isi">
-              <article class="kartu" data-deadline="2026-12-06">
-                <div class="judul">Vlog day in my life</div>
-                <div class="baris">
-                  <span class="platform reels">Reels</span
-                  ><span class="sisa"></span>
-                </div>
-              </article>
-              <article class="kartu" data-deadline="2026-12-04">
-                <div class="judul">Resep sarapan cepat</div>
-                <div class="baris">
-                  <span class="platform tiktok">TikTok</span
-                  ><span class="sisa"></span>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <!-- Kolom 4: Tayang -->
-          <section class="kolom" data-tahap="tayang">
-            <h2 class="kolom-judul">Tayang <span class="jumlah">0</span></h2>
-            <div class="kolom-isi">
-              <article class="kartu" data-deadline="2026-12-01">
-                <div class="judul">Haul belanja bulanan</div>
-                <div class="baris">
-                  <span class="platform tiktok">TikTok</span
-                  ><span class="sisa"></span>
-                </div>
-              </article>
-              <article class="kartu" data-deadline="2026-11-28">
-                <div class="judul">Tutorial makeup natural</div>
-                <div class="baris">
-                  <span class="platform reels">Reels</span
-                  ><span class="sisa"></span>
-                </div>
-              </article>
-            </div>
-          </section>
-        </div>
-      </section>
-
-      <!-- ================= HALAMAN: REKAP DAN DATA ================= -->
-      <section id="halaman-rekap" class="halaman">
-        <h1>Rekap dan Data</h1>
-        <p class="sub">Isi halaman ini sesuai kebutuhan.</p>
-      </section>
-    </main>
-
-    <script src="js/script.js"></script>
+    </section>
   </body>
 </html>
